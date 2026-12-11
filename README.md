@@ -1,39 +1,53 @@
-# Emergency Incident Reporting System (Basic Practice Version)
+# Emergency Incident Reporting & Response Management System
 
-A simple C++ console project for beginners. This is an academic simulation, not a real emergency service.
+A C++ console project for reporting and tracking emergency incidents. This is an academic simulation, not a real emergency service.
 
-## Run in VS Code
-Open the extracted folder and open a terminal.
+## Features
 
-```
+- Register incidents with reporter, category, location, and description.
+- Display and search incidents by ID.
+- Assign response teams.
+- Resolve incidents and record resolution details.
+- Save and load incident records from `incidents.txt`.
+
+## Run
+
+Open the project folder in a terminal and compile it:
+
+```powershell
 g++ main.cpp -o emergency.exe
 .\emergency.exe
 ```
 
-## Demo sequence
-1. Select 1. Enter reporter name, category (Fire), location (College Lab), description (Smoke in lab).
-2. Select 2 to display all incidents. The first incident ID is 1 in a fresh file.
-3. Select 3 and enter its ID to search.
-4. Select 4, enter the ID, and type Fire Team.
-5. Select 5, enter the ID, and type Fire extinguished.
-6. Select 6 to exit. Start the program again and check the incident using option 3.
+The program creates `incidents.txt` after an incident is registered or updated. This runtime data file is ignored by Git.
 
-The program creates `incidents.txt` automatically after a successful change. To start a fresh demonstration, close the program and remove this file if you do not need the saved practice records.
+## Demo
 
-## Concepts to explain
-- `struct Incident`: groups information about one incident.
-- `incidents`: fixed-size array holding up to 50 records.
-- `incidentCount`: number of registered records; IDs are assigned in order (starting at 1).
-- `getline`: reads a full line including spaces.
-- `if`: validates input and checks incident status.
-- `for`: displays all records and saves them.
-- `do-while`: repeats the menu until exit.
-- `switch`: calls a function for the selected menu option.
-- `ifstream` and `ofstream`: read and write a local text file.
+1. Select 1. Enter a reporter name, category such as `Fire`, location such as `College Lab`, and a description.
+2. Select 2 to display all incidents.
+3. Select 3 and enter an incident ID to search.
+4. Select 4 and enter a response team name.
+5. Select 5 and enter resolution details.
+6. Select 6 to exit.
 
-Status flow: Reported -> Assigned -> Resolved.
+Status flow: `Reported -> Assigned -> Resolved`.
 
-## Scope limitation
-This deliberately reduced practice version does not meet the full original college specification. It omits separate reporter and team records, severity/priority rules, timestamps, response history and resources, formal closure, advanced reports, binary persistence, role authorization and the mandatory advanced C++ concepts (including OOP, templates, recursion, function pointers and exceptions). It should not be described as having passed the original 28 test cases. Use the fuller version if the instructor requires all items.
+## UML Diagrams
 
-Team assignment uses a typed team name, not a managed team inventory; it does not prevent the same team from being assigned to different incidents. Categories are entered as free text. No external dependencies are required.
+### Use Case Diagram
+
+![Use Case Diagram](Emergency%20Incident%20-%20Use%20Case%20Diagram.png)
+
+### Class Diagram
+
+![Class Diagram](Emergency%20Incident%20-%20Class%20Diagram.png)
+
+## Course Details
+
+- Course: Problem Solving using C++
+- Course Code: U26CS391
+- Project No: 03
+
+## Scope
+
+This is a basic practice implementation. It does not include the complete original specification, such as separate reporter/team resource records, severity rules, timestamps, role authorization, advanced reports, or advanced C++ concepts.
