@@ -1,0 +1,16 @@
+# Build outputs
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# Runtime data
+incidents.txt
+
+# VS Code workspace settings
+.vscode/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
